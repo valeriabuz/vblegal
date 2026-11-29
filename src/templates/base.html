@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="{{ lang or 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title and title != 'Home' %}{{ title }} | {% endif %}Buzaker Law Firm</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <link rel="canonical" href="{{ site.url }}{{ url }}">
+  <meta property="og:type" content="{{ 'article' if post else 'website' }}">
+  <meta property="og:title" content="{{ title }} | Buzaker Law Firm">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:url" content="{{ site.url }}{{ url }}">
+  {% if image %}<meta property="og:image" content="{{ image }}">{% endif %}
+  <link rel="icon" href="{{ root }}static/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Libre+Baskerville:wght@400;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ root }}static/css/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LegalService","name":"Buzaker Law Firm Professional Corporation","url":"{{ site.url }}/","telephone":"+1-905-370-0484","faxNumber":"+1-289-348-1471","email":"info@vblegal.ca","areaServed":"Toronto & GTA, Ontario","knowsLanguage":["en","he","ru"],"sameAs":["https://www.facebook.com/BuzakerLawFirm/","https://www.instagram.com/buzakerlawfirm/"]}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <a href="tel:+19053700484">Toronto &amp; GTA · Meetings by appointment only · 905.370.0484</a>
+    <a href="mailto:info@vblegal.ca">info@vblegal.ca</a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ root }}">
+      <img src="{{ root }}static/img/logo.png" alt="Buzaker Law Firm Professional Corporation logo" width="92" height="52">
+      <span>Buzaker Law Firm<br>Professional Corporation</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav id="nav" class="nav" aria-label="Main">
+      <ul>
+        <li><a href="{{ root }}"{% if section == 'home' %} aria-current="page"{% endif %}>Home</a></li>
+        <li class="has-sub">
+          <button class="sub-toggle" aria-expanded="false"{% if section == 'services' %} data-current{% endif %}>Services <span aria-hidden="true">▾</span></button>
+          <ul class="sub">
+            {% for s in site.services %}<li><a href="{{ root }}{{ s.slug }}/">{{ s.name }}</a></li>
+            {% endfor %}
+          </ul>
+        </li>
+        <li><a href="{{ root }}about/"{% if section == 'about' %} aria-current="page"{% endif %}>About</a></li>
+        <li><a href="{{ root }}our-team/"{% if section == 'team' %} aria-current="page"{% endif %}>Our Team</a></li>
+        <li><a href="{{ root }}blog/"{% if section == 'blog' %} aria-current="page"{% endif %}>Blog</a></li>
+        <li><a href="{{ root }}faqs/"{% if section == 'faqs' %} aria-current="page"{% endif %}>FAQs</a></li>
+      </ul>
+      <a class="btn btn-primary nav-cta" href="{{ root }}contact/">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{% block content %}{{ content }}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="eyebrow">Buzaker Law Firm Professional Corporation</p>
+      <p class="footer-motto">Not everything is black or white.</p>
+      <p class="small">Buzaker Law Firm Professional Corporation · Toronto &amp; GTA · Meetings by appointment only · Phone <a href="tel:+19053700484">905.370.0484</a> · Fax 289.348.1471 · <a href="mailto:info@vblegal.ca">info@vblegal.ca</a></p>
+    </div>
+    <div>
+      <p class="eyebrow">Legal Services</p>
+      <ul class="footer-links">
+        {% for s in site.services %}<li><a href="{{ root }}{{ s.slug }}/">{{ s.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow">Follow Us</p>
+      <p class="social">
+        <a href="https://www.facebook.com/BuzakerLawFirm/" aria-label="Facebook" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8h3.1z"/></svg></a>
+        <a href="https://www.instagram.com/buzakerlawfirm/" aria-label="Instagram" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 8.1c-.1-1.5-.4-2.9-1.5-4s-2.5-1.4-4-1.5C14.8 2.5 9.2 2.5 7.6 2.6c-1.5.1-2.9.4-4 1.5s-1.4 2.5-1.5 4C2 9.7 2 15.3 2.1 16.9c.1 1.5.4 2.9 1.5 4s2.5 1.4 4 1.5c1.6.1 7.2.1 8.8 0 1.5-.1 2.9-.4 4-1.5s1.4-2.5 1.5-4c.1-1.6.1-7.2 0-8.8zM19.8 19a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4A3 3 0 0 1 5.8 19c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3 3 0 0 1 7.5 6.7c1.2-.5 4-.4 5.3-.4s4.1-.1 5.3.4a3 3 0 0 1 1.7 1.7c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3z"/></svg></a>
+      </p>
+      <ul class="footer-links">
+        <li><a href="{{ root }}privacy-policy/">Privacy Policy</a></li>
+        <li><a href="{{ root }}terms-of-use/">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-legal">
+    <p>Lawyer services provided by Valeria Buzaker, licensed by the Law Society of Ontario. Paralegal services provided by Matthew Foghi, licensed paralegal. The information on this website is general information, not legal advice.</p>
+    <p>© {{ site.year }} Buzaker Law Firm Professional Corporation</p>
+  </div>
+</footer>
+<script src="{{ root }}static/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<section class="plain-hero">
+  <div class="wrap">
+    <p class="eyebrow">Blog</p>
+    <h1>{{ heading }}</h1>
+    <p class="lead">General information on Ontario law for individuals, families, businesses — and for Israeli lawyers whose cases depend on Ontario law. Not legal advice.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <nav class="cat-bar" aria-label="Blog categories">
+      <a href="{{ root }}blog/"{% if not current %} aria-current="page"{% endif %}>All Posts</a>
+      {% for c in categories if c.count %}
+      <a href="{{ root }}blog/categories/{{ c.slug }}/"{% if current == c.slug %} aria-current="page"{% endif %}>{{ c.name }}</a>
+      {% endfor %}
+    </nav>
+    <div class="grid g3">
+      {% for p in list %}
+      <a class="post-card" href="{{ root }}post/{{ p.slug }}/">
+        {% if p.image %}<img src="{{ root }}{{ p.image }}" alt="{{ p.image_alt }}" loading="lazy">{% endif %}
+        <div class="body">
+          <p class="post-cat">{{ p.category }}</p>
+          <h3>{{ p.title }}</h3>
+          {% if p.excerpt %}<p>{{ p.excerpt }}</p>{% endif %}
+          <p class="post-meta">{{ p.date_label }} · {{ p.read_time }} min read</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

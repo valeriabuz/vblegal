@@ -1,0 +1,52 @@
+---
+title: Contact
+section: contact
+description: Request a consultation with Buzaker Law Firm. Meetings by appointment only — in person in the GTA, by video call, or in Tel Aviv when needed. We reply within one business day.
+---
+<section class="section bg-paper">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h1 style="font-size:clamp(2rem,4vw,3rem)">Request a consultation</h1>
+      <p class="lead">Tell us briefly about your matter. Meetings are by appointment only — in person in the GTA, by video call, or in Tel Aviv when needed. We reply within one business day.</p>
+      <!-- To receive submissions by email without opening the visitor's mail app,
+           create a free form at https://formspree.io and replace YOUR_FORM_ID below. -->
+      <form class="form card" data-contact action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="row">
+          <div><label for="first_name">First Name</label><input id="first_name" name="first_name" placeholder="Enter your first name" required autocomplete="given-name"></div>
+          <div><label for="last_name">Last Name</label><input id="last_name" name="last_name" placeholder="Enter your last name" required autocomplete="family-name"></div>
+        </div>
+        <div class="row">
+          <div><label for="email">Email Address</label><input id="email" type="email" name="email" placeholder="example@email.com" required autocomplete="email"></div>
+          <div><label for="phone">Phone Number</label><input id="phone" type="tel" name="phone" placeholder="Enter your phone number" autocomplete="tel"></div>
+        </div>
+        <div><label for="message">Describe Your Legal Concern</label><textarea id="message" name="message" placeholder="Please provide details about your situation so we can better assist you." required></textarea></div>
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+        <p class="small muted" style="margin:0">We understand that legal matters can be stressful. Your information will be handled with the utmost care and confidentiality.</p>
+        <div><button class="btn btn-primary" type="submit">Request Consultation</button></div>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div>
+      <img style="display:block;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;width:100%;margin-bottom:28px" src="{{ root }}static/img/hero-contact.jpg" alt="" loading="lazy">
+      <div class="card">
+        <h3>Buzaker Law Firm Professional Corporation</h3>
+        <ul class="contact-list">
+          <li>Toronto &amp; Greater Toronto Area, Ontario</li>
+          <li>Meetings by appointment only</li>
+          <li>Phone <a href="tel:+19053700484">905.370.0484</a></li>
+          <li>Email <a href="mailto:info@vblegal.ca">info@vblegal.ca</a></li>
+          <li>Fax 289.348.1471</li>
+          <li>Languages: English · Hebrew · Russian · Persian</li>
+        </ul>
+        <p class="he" lang="he">ניתן לפנות אלינו בעברית</p>
+        <p lang="ru">Вы можете обратиться к нам на русском языке.</p>
+      </div>
+      <div class="card card-soft" style="margin-top:24px">
+        <h4>Israeli lawyer requesting an opinion?</h4>
+        <p class="card-text">Email your question, key documents and filing deadline to <a href="mailto:info@vblegal.ca">info@vblegal.ca</a>.</p>
+        <a class="btn btn-ghost" href="{{ root }}legal-opinions-for-israel/">About Legal Opinions for Israel</a>
+      </div>
+    </div>
+  </div>
+</section>

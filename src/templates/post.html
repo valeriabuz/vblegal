@@ -1,0 +1,32 @@
+<section class="section" style="padding-top:56px">
+  <div class="wrap narrow">
+    <p class="small"><a href="{{ root }}blog/">← All posts</a></p>
+    <article class="article">
+      <p class="post-cat"><a href="{{ root }}blog/categories/{{ post.category_slug }}/" style="color:inherit;text-decoration:none">{{ post.category }}</a></p>
+      <h1>{{ post.title }}</h1>
+      <p class="post-meta">Valeria Buzaker · {{ post.date_label }} · {{ post.read_time }} min read</p>
+      {% if post.image %}<img class="cover" src="{{ root }}{{ post.image }}" alt="{{ post.image_alt }}">{% endif %}
+      <div class="prose">
+        {{ post.html }}
+      </div>
+    </article>
+    {% if related %}
+    <h2 style="margin-top:64px;font-size:1.6rem">Related posts</h2>
+    <div class="grid g3">
+      {% for p in related %}
+      <a class="post-card" href="{{ root }}post/{{ p.slug }}/">
+        {% if p.image %}<img src="{{ root }}{{ p.image }}" alt="{{ p.image_alt }}" loading="lazy">{% endif %}
+        <div class="body"><h3>{{ p.title }}</h3><p class="post-meta">{{ p.date_label }}</p></div>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+<section class="section bg-navy center">
+  <div class="wrap narrow">
+    <h2>Let's talk about your matter.</h2>
+    <p class="lead">Toronto &amp; GTA · Meetings by appointment only. We reply within one business day.</p>
+    <div class="btns" style="justify-content:center"><a class="btn btn-light" href="{{ root }}contact/">Contact Us</a></div>
+  </div>
+</section>

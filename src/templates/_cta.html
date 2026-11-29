@@ -1,0 +1,8 @@
+<section class="section bg-navy">
+  <div class="wrap narrow center">
+    <h2>{{ cta_title or "Let's talk about your matter." }}</h2>
+    <p class="lead">{{ cta_text or "Toronto &amp; GTA · Meetings by appointment only. We reply within one business day." }}</p>
+    {% if not cta_hide_contact %}<p>Phone <a href="tel:+19053700484">905.370.0484</a> &nbsp;·&nbsp; Email <a href="mailto:info@vblegal.ca">info@vblegal.ca</a></p>{% endif %}
+    <div class="btns" style="justify-content:center"><a class="btn btn-light" href="{{ root }}contact/">Contact Us</a></div>
+  </div>
+</section>
