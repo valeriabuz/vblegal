@@ -23,7 +23,7 @@ OUT = ROOT / "_site"
 
 SITE = {
     "url": "https://www.vblegal.ca",
-    "description": "Buzaker Law Firm Professional Corporation — business law, real estate, wills & estates, family agreements, notary public and Canadian legal opinions for Israeli courts. Toronto & GTA, by appointment. English, Hebrew and Russian.",
+    "description": "Buzaker Law Firm Professional Corporation — business law, real estate, wills & estates, family agreements, notary public and Canadian legal opinions for Israeli courts. Toronto & GTA, by appointment. English, Hebrew, Russian and Persian.",
     "year": dt.date.today().year,
     "services": [
         {"slug": "business-law", "name": "Business Law"},
