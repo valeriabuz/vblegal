@@ -1,11 +1,15 @@
 <!DOCTYPE html>
-<html lang="{{ lang or 'en' }}">
+<html lang="{{ lang or 'en' }}"{% if lang == 'he' %} dir="rtl"{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if title and title != 'Home' %}{{ title }} | {% endif %}Buzaker Law Firm</title>
   <meta name="description" content="{{ description or site.description }}">
   <link rel="canonical" href="{{ site.url }}{{ url }}">
+  {% if alt_url %}
+  <link rel="alternate" hreflang="{{ lang or 'en' }}" href="{{ site.url }}{{ url }}">
+  <link rel="alternate" hreflang="{{ 'en' if lang == 'he' else 'he' }}" href="{{ site.url }}{{ alt_url }}">
+  {% endif %}
   <meta property="og:type" content="{{ 'article' if post else 'website' }}">
   <meta property="og:title" content="{{ title }} | Buzaker Law Firm">
   <meta property="og:description" content="{{ description or site.description }}">
@@ -15,17 +19,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Libre+Baskerville:wght@400;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  {% if lang == 'he' %}<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">{% endif %}
+
   <link rel="stylesheet" href="{{ root }}static/css/style.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"LegalService","name":"Buzaker Law Firm Professional Corporation","url":"{{ site.url }}/","telephone":"+1-905-370-0484","faxNumber":"+1-289-348-1471","email":"info@vblegal.ca","areaServed":"Toronto & GTA, Ontario","knowsLanguage":["en","he","ru","fa"],"sameAs":["https://www.facebook.com/BuzakerLawFirm/","https://www.instagram.com/buzakerlawfirm/"]}
   </script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to main content</a>
+<a class="skip" href="#main">{{ 'דילוג לתוכן הראשי' if lang == 'he' else 'Skip to main content' }}</a>
 
 <div class="topbar">
   <div class="wrap topbar-inner">
-    <a href="tel:+19053700484">Toronto &amp; GTA · Meetings by appointment only · 905.370.0484</a>
+    <a href="tel:+19053700484">{% if lang == 'he' %}טורונטו · פגישות בתיאום מראש · <bdi dir="ltr">+1-905-370-0484</bdi>{% else %}Toronto &amp; GTA · Meetings by appointment only · 905.370.0484{% endif %}</a>
     <a href="mailto:info@vblegal.ca">info@vblegal.ca</a>
   </div>
 </div>
@@ -36,7 +42,17 @@
       <img src="{{ root }}static/img/logo.png" alt="Buzaker Law Firm Professional Corporation logo" width="92" height="52">
       <span>Buzaker Law Firm<br>Professional Corporation</span>
     </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="{{ 'פתיחת תפריט' if lang == 'he' else 'Open menu' }}"><span></span><span></span><span></span></button>
+    {% if lang == 'he' %}
+    <nav id="nav" class="nav" aria-label="ראשי">
+      <ul>
+        <li><a href="{{ root }}he/legal-opinions/" aria-current="page">חוות דעת</a></li>
+        <li><a href="{{ root }}about/" hreflang="en">אודות (באנגלית)</a></li>
+        <li><a href="{{ root }}{{ alt_url.lstrip('/') }}" lang="en" hreflang="en">English</a></li>
+      </ul>
+      <a class="btn btn-primary nav-cta" href="mailto:info@vblegal.ca">יצירת קשר</a>
+    </nav>
+    {% else %}
     <nav id="nav" class="nav" aria-label="Main">
       <ul>
         <li><a href="{{ root }}"{% if section == 'home' %} aria-current="page"{% endif %}>Home</a></li>
@@ -54,6 +70,7 @@
       </ul>
       <a class="btn btn-primary nav-cta" href="{{ root }}contact/">Contact Us</a>
     </nav>
+    {% endif %}
   </div>
 </header>
 
@@ -62,6 +79,17 @@
 </main>
 
 <footer class="site-footer">
+  {% if lang == 'he' %}
+  <div class="wrap">
+    <p class="eyebrow" dir="ltr" style="text-align:right">Buzaker Law Firm Professional Corporation</p>
+    <p>טורונטו, אונטריו, קנדה · פגישות בתיאום מראש · טלפון <a href="tel:+19053700484"><bdi dir="ltr">+1-905-370-0484</bdi></a> · <a href="mailto:info@vblegal.ca">info@vblegal.ca</a></p>
+    <p><a href="{{ root }}privacy-policy/" hreflang="en">מדיניות פרטיות (באנגלית)</a> · <a href="{{ root }}terms-of-use/" hreflang="en">תנאי שימוש (באנגלית)</a></p>
+  </div>
+  <div class="wrap footer-legal">
+    <p>שירותי עריכת הדין ניתנים בידי עו"ד ולריה בוזקר, בעלת רישיון מטעם <bdi>Law Society of Ontario</bdi>. המידע באתר הוא כללי ואינו מהווה ייעוץ משפטי.</p>
+    <p>© {{ site.year }} <bdi>Buzaker Law Firm Professional Corporation</bdi></p>
+  </div>
+  {% else %}
   <div class="wrap footer-grid">
     <div>
       <p class="eyebrow">Buzaker Law Firm Professional Corporation</p>
@@ -91,6 +119,7 @@
     <p>Lawyer services provided by Valeria Buzaker, licensed by the Law Society of Ontario. Paralegal services provided by Matthew Foghi, licensed paralegal. The information on this website is general information, not legal advice.</p>
     <p>© {{ site.year }} Buzaker Law Firm Professional Corporation</p>
   </div>
+  {% endif %}
 </footer>
 <script src="{{ root }}static/js/site.js" defer></script>
 </body>

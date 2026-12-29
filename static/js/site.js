@@ -6,7 +6,7 @@
     toggle.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
       toggle.setAttribute('aria-expanded', open);
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle.setAttribute('aria-label', document.documentElement.lang === 'he' ? (open ? 'סגירת תפריט' : 'פתיחת תפריט') : (open ? 'Close menu' : 'Open menu'));
     });
   }
   document.querySelectorAll('.sub-toggle').forEach(function (btn) {

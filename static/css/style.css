@@ -230,3 +230,14 @@ ul.list li { margin-bottom: .45em; }
 .social a { color: var(--navy); }
 .footer-legal { border-top: 1px solid var(--cloud); margin-top: 48px; padding-top: 24px; font-size: .82rem; color: var(--slate); }
 .footer-legal p { margin-bottom: .5em; }
+
+/* Hebrew (right-to-left) pages */
+[dir="rtl"] { --serif: "Frank Ruhl Libre", "David", serif; --sans: "Heebo", "Arial Hebrew", Arial, sans-serif; --display: "Heebo", "Arial Hebrew", Arial, sans-serif; }
+[dir="rtl"] .btn, [dir="rtl"] .eyebrow, [dir="rtl"] .trust-bar { letter-spacing: 0; }
+[dir="rtl"] .btn { font-size: .95rem; }
+[dir="rtl"] .eyebrow, [dir="rtl"] .trust-bar { font-size: .95rem; }
+[dir="rtl"] .faq summary { padding: 22px 0 22px 40px; }
+[dir="rtl"] .faq summary::after { right: auto; left: 4px; }
+@media (max-width: 980px) { [dir="rtl"] .nav > ul > li > a { text-align: right; } }
+[dir="rtl"] .skip { left: auto; right: -999px; }
+[dir="rtl"] .skip:focus { right: 8px; }
